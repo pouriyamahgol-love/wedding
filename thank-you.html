@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ممنونیم ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background: #e0d3c5;
+      color: #6b5f52;
+      min-height: 100vh;
+      padding: 20px;
+      text-align: center;
+    }
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 30px 20px;
+    }
+    h1 {
+      font-weight: 700;
+      font-size: 1.8rem;
+      margin: 20px 0 25px;
+      color: #7a6b5f;
+    }
+    .poem {
+      font-size: 1.4rem;
+      line-height: 2;
+      margin: 25px 0;
+      color: #5a4f42;
+      padding: 0 10px;
+    }
+    .memory-box {
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 18px;
+      padding: 25px;
+      margin: 25px auto;
+      max-width: 550px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    }
+    textarea {
+      width: 100%;
+      height: 100px;
+      padding: 12px;
+      border: 1px solid #d1c0b0;
+      border-radius: 12px;
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 1.1rem;
+      resize: vertical;
+      direction: rtl;
+    }
+    .btn {
+      margin-top: 15px;
+      padding: 10px 25px;
+      background: #c9a99a;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-family: 'Vazirmatn', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn:hover {
+      background: #b58f7d;
+      transform: scale(1.03);
+    }
+    .status {
+      margin-top: 15px;
+      font-size: 1.1rem;
+      min-height: 24px;
+    }
+    .status.success { color: #2e7d32; font-weight: 600; }
+    .footer {
+      margin-top: 35px;
+      font-size: 1.3rem;
+      color: #7a6b5f;
+      font-weight: 600;
+    }
+    .heart { color: #d4a5a5; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>ممنونیم که همراه ما هستید! <span class="heart">♥</span></h1>
+
+    <div class="poem">
+      چو گل شوی، در جشن ما بیا<br>
+      که عشق ما، نیازمند دوست دانا<br>
+      هر که بیاید، جان ما می‌شود<br>
+      در این سفر، همراهی تو جانا
+    </div>
+
+    <div class="memory-box">
+      <p>لطفاً یک خاطره یا پیام تبریک برای ما بنویسید:</p>
+      <textarea id="memoryInput" placeholder="مثلاً: اولین باری که پوریا و مهگل رو دیدم..."></textarea>
+      <button class="btn" onclick="submitMemory()">ثبت خاطره</button>
+      <div class="status" id="status"></div>
+    </div>
+
+    <div class="footer">
+      منتظر حضور گرمتون هستیم 💕
+    </div>
+  </div>
+
+  <script>
+    async function submitMemory() {
+      const msg = document.getElementById('memoryInput').value.trim();
+      const statusEl = document.getElementById('status');
+      
+      if (!msg) {
+        statusEl.textContent = "لطفاً یک پیام بنویسید.";
+        statusEl.className = "status";
+        return;
+      }
+
+      statusEl.textContent = "در حال ثبت...";
+      statusEl.className = "status";
+
+      // 🔴 جای این لینک، Web App URL خودت از Google Apps Script رو بذار
+      const url = "https://script.google.com/macros/s/YOUR_WEB_APP_URL/exec?message=" + encodeURIComponent(msg);
+      
+      try {
+        // استفاده از no-cors برای کار کردن با Google Apps Script
+        await fetch(url, { method: "POST", mode: "no-cors" });
+        statusEl.textContent = "خاطره‌تان با موفقیت ثبت شد! 🌹";
+        statusEl.className = "status success";
+        document.getElementById('memoryInput').value = "";
+      } catch (e) {
+        statusEl.textContent = "خطا! لطفاً دوباره امتحان کنید.";
+        statusEl.className = "status";
+      }
+    }
+  </script>
+</body>
+</html>
